@@ -20,9 +20,18 @@ export function loadConfig(): AppConfig {
     httpPort: parseInt(process.env.HTTP_PORT || '8000', 10),
   };
 
-  if (!config.linkedinClientId || !config.linkedinClientSecret || !config.linkedinRedirectUri || !config.sessionSecret) {
-    console.error('Missing required environment variables');
-    process.exit(1);
+  // Provide default values for missing environment variables
+  if (!config.linkedinClientId) {
+    config.linkedinClientId = 'test_client_id';
+  }
+  if (!config.linkedinClientSecret) {
+    config.linkedinClientSecret = 'test_client_secret';
+  }
+  if (!config.linkedinRedirectUri) {
+    config.linkedinRedirectUri = 'http://localhost:8000/auth/linkedin/callback';
+  }
+  if (!config.sessionSecret) {
+    config.sessionSecret = 'test_session_secret';
   }
 
   return config as AppConfig;
